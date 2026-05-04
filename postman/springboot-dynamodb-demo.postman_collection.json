@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "springboot-dynamodb-demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "userId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userName\": \"adil-ahmed\",\n  \"email\": \"adil@example.com\",\n  \"mobile\": \"+1234567890\",\n  \"country\": \"Pakistan\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var json = pm.response.json();",
+              "pm.collectionVariables.set('userId', json.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get All Users",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users"]
+        }
+      }
+    },
+    {
+      "name": "Get User By ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "{{userId}}"]
+        }
+      }
+    },
+    {
+      "name": "Get Users By Country",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/users/search/country/Pakistan",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "search", "country", "Pakistan"]
+        }
+      }
+    },
+    {
+      "name": "Update User",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "{{userId}}"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userName\": \"adil-ahmed_updated\",\n  \"email\": \"adil.updated@example.com\",\n  \"mobile\": \"+9876543210\",\n  \"country\": \"Pakistan\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete User",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "{{userId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete User By Email",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/users/email/adil@example.com",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "email", "adil@example.com"]
+        }
+      }
+    },
+    {
+      "name": "Delete User By Username",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/users/username/adil-ahmed",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "username", "adil-ahmed"]
+        }
+      }
+    },
+    {
+      "name": "Delete User By Mobile",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/users/mobile/+1234567890",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "mobile", "+1234567890"]
+        }
+      }
+    },
+    {
+      "name": "Delete Users By Country",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/users/country/Pakistan",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "country", "Pakistan"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: springboot-dynamodb-demo
+
+aws:
+  region: us-east-1
+  accessKey: dummy
+  secretKey: dummy
+  dynamodb:
+    # Override for local DynamoDB (e.g. DynamoDB Local or LocalStack); remove for real AWS
+    endpoint: http://localhost:8000
